@@ -61,7 +61,7 @@ class Library:
     def get_all_users(self) -> str:
         msg = ''
         for user in self.users.values():
-            msg += f'\nName : {user.name}\tID : {user.id}'
+            msg += f'\nName : {user.name}\t\t, ID : {user.id}'
             for book_id in user.books_borrowed:
                 book = self.books[book_id]
                 msg += f'\n\t\tBorrowed Book {book.name} with ID {book.id}'
@@ -72,16 +72,16 @@ class Library:
     def get_all_books(self) -> str:
         msg = ''
         for book in self.books.values():
-            msg += f'\nBook : {book.name}\tID : {book.id}'
+            msg += f'\nBook : {book.name}\t\t, ID : {book.id}\t\t, remaining : {book.quantity}'
             for user_id in book.users_borrowing:
-                user = self.books[user_id]
+                user = self.users[user_id]
                 msg += f'\n\t\tBorrowed by {user.name} with ID {user.id}'
         if not msg:
             msg = 'No books are there yet'
         return msg
 
     def __add_all_prefixes(self, book_name : str, book_id : str):
-        for i in range(1, len(book_name)):
+        for i in range(1, len(book_name) + 1):
             prefix = book_name[:i]
             self.prefixes.setdefault(prefix, [])
             self.prefixes[prefix].append(book_id)
